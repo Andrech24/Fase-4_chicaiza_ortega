@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Fase 4 - Proyecto Integrador</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Parroquia - Sistema de Catequesis</h1>
+        <nav>
+            <a href="{{ url_for('listar_catequizandos') }}">Catequizandos</a>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>Fase 4 - Proyecto Integrador - Base de Datos II</p>
+    </footer>
+</body>
+</html>

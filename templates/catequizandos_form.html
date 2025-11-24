@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h2>
+    {% if modo == "editar" %}
+        Editar Catequizando
+    {% else %}
+        Nuevo Catequizando
+    {% endif %}
+</h2>
+
+<form method="post">
+    <label>Nombre:</label>
+    <input type="text" name="nombre" required
+           value="{{ catequizando.nombre if catequizando else '' }}">
+
+    <label>Apellido:</label>
+    <input type="text" name="apellido" required
+           value="{{ catequizando.apellido if catequizando else '' }}">
+
+    <label>Fecha de Nacimiento:</label>
+    <input type="date" name="fecha_nacimiento" required
+           value="{{ catequizando.fecha_nacimiento if catequizando else '' }}">
+
+    <label>Sexo (M/F):</label>
+    <input type="text" name="sexo" maxlength="1" required
+           value="{{ catequizando.sexo if catequizando else '' }}">
+
+    <label>Teléfono:</label>
+    <input type="text" name="telefono"
+           value="{{ catequizando.telefono if catequizando else '' }}">
+
+    <label>Email:</label>
+    <input type="email" name="email"
+           value="{{ catequizando.email if catequizando else '' }}">
+
+    <label>Documento de Identidad:</label>
+    <input type="text" name="documento_identidad" required
+           value="{{ catequizando.documento_identidad if catequizando else '' }}">
+
+    <button type="submit">Guardar</button>
+    <a class="btn" href="{{ url_for('listar_catequizandos') }}">Cancelar</a>
+</form>
+{% endblock %}

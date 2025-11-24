@@ -1,0 +1,43 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h2>Listado de Catequizandos</h2>
+
+<a class="btn" href="{{ url_for('crear_catequizando') }}">+ Nuevo Catequizando</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Fecha Nac.</th>
+            <th>Sexo</th>
+            <th>Teléfono</th>
+            <th>Email</th>
+            <th>Documento</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for c in catequizandos %}
+        <tr>
+            <td>{{ c.catequizando_id }}</td>
+            <td>{{ c.nombre }}</td>
+            <td>{{ c.apellido }}</td>
+            <td>{{ c.fecha_nacimiento }}</td>
+            <td>{{ c.sexo }}</td>
+            <td>{{ c.telefono }}</td>
+            <td>{{ c.email }}</td>
+            <td>{{ c.documento_identidad }}</td>
+            <td>
+                <a href="{{ url_for('editar_catequizando', catequizando_id=c.catequizando_id) }}">Editar</a>
+                <form action="{{ url_for('eliminar_catequizando', catequizando_id=c.catequizando_id) }}" method="post" style="display:inline;">
+                    <button type="submit" onclick="return confirm('¿Seguro que deseas eliminar este catequizando?');">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
